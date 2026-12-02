@@ -1,0 +1,128 @@
+/* Paleta y estructura general */
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #202641;
+  background: #f3f5fb;
+  --acento: #5140bd;
+  --texto-secundario: #555f79;
+  --borde: #c7cde0;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, p { margin: 0; }
+
+.contenedor {
+  width: min(100% - 2rem, 45rem);
+  margin-inline: auto;
+}
+
+.portada {
+  padding: 2.5rem 0 3.5rem;
+  background: linear-gradient(115deg, #241b62, #4e36b3);
+  color: #fff;
+}
+
+h1 { font-size: clamp(2.5rem, 8vw, 4rem); letter-spacing: -0.05em; }
+.portada p { margin-top: 0.25rem; color: #ebe6ff; }
+h2 { font-size: 1.35rem; }
+
+/* Formulario y estados de interacción */
+.panel {
+  position: relative;
+  margin-top: -1.5rem;
+  padding: clamp(1rem, 4vw, 2rem);
+  border-radius: 1rem;
+  background: white;
+  box-shadow: 0 10px 30px #26205512;
+}
+
+#formulario {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.campo { display: grid; gap: 0.4rem; }
+label { font-size: 0.95rem; font-weight: 650; }
+
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--borde);
+  border-radius: 0.55rem;
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  justify-self: start;
+  border: 0;
+  border-radius: 0.55rem;
+  padding: 0.75rem 1.15rem;
+  background: var(--acento);
+  color: white;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover { background: #3d2d9e; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+#mensaje:not(:empty) { margin-top: 0.85rem; color: var(--texto-secundario); }
+
+/* Lista de eventos y estado vacío */
+.seccion-eventos { padding-block: 1.75rem 2.5rem; }
+#sin-eventos {
+  margin-top: 0.75rem;
+  padding: 1rem;
+  border: 1px dashed var(--borde);
+  border-radius: 0.75rem;
+  color: var(--texto-secundario);
+}
+
+#eventos { list-style: none; padding: 0; margin: 0; }
+.evento {
+  margin-top: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: 0.75rem;
+  border-inline-start: 4px solid var(--acento);
+  background: white;
+  overflow-wrap: anywhere;
+}
+
+.evento time { display: block; margin-top: 0.25rem; color: var(--acento); }
+.evento p { margin-top: 0.5rem; white-space: pre-wrap; }
+
+.fila-evento {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* Acciones para editar, guardar y eliminar desde el listado */
+.boton-icono {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: #efedff;
+  color: inherit;
+}
+
+.boton-icono:hover { background: #e0d9ff; }
+
+/* Asa y marcas visibles durante el arrastre */
+.asa-evento {
+  cursor: grab;
+  touch-action: none;
+  font-size: 1.35rem;
+}
+
+.arrastrando { opacity: 0.65; }
+.arrastrando .asa-evento { cursor: grabbing; }
+.destino-evento { outline: 2px solid var(--acento); }

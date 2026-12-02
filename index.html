@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenda</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="agenda.js" defer></script>
+</head>
+<body>
+  <!-- Encabezado de la agenda -->
+  <header class="portada">
+    <div class="contenedor">
+      <h1>Agenda</h1>
+      <p>Organiza tus actividades en un solo lugar.</p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <!-- Formulario para registrar un evento -->
+    <section class="panel" aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">Nuevo evento</h2>
+      <form id="formulario">
+        <div class="campo">
+          <label for="nombre">Nombre del evento</label>
+          <input id="nombre" name="nombre" placeholder="Ej. Reunión de equipo" maxlength="100" required>
+        </div>
+        <button type="submit">Agregar evento</button>
+      </form>
+    </section>
+
+    <!-- JavaScript inserta aquí los eventos registrados -->
+    <section class="seccion-eventos" aria-labelledby="titulo-eventos">
+      <h2 id="titulo-eventos">Mis eventos</h2>
+      <p id="mensaje" role="status"></p>
+      <p id="sin-eventos">Todavía no hay eventos en tu agenda.</p>
+      <ul id="eventos"></ul>
+    </section>
+  </main>
+</body>
+</html>
